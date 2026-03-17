@@ -3174,7 +3174,9 @@ export class ReplayResponse {
 
 // @public
 export interface ReplicatedVoiceConfig {
+    consentAudio?: string;
     mimeType?: string;
+    voiceConsentSignature?: VoiceConsentSignature;
     voiceSampleAudio?: string;
 }
 
@@ -3403,7 +3405,7 @@ export interface SpeakerVoiceConfig {
     voiceConfig?: VoiceConfig;
 }
 
-// @public (undocumented)
+// @public
 export interface SpeechConfig {
     languageCode?: string;
     multiSpeakerVoiceConfig?: MultiSpeakerVoiceConfig;
@@ -4090,10 +4092,15 @@ export enum VoiceActivityType {
     TYPE_UNSPECIFIED = "TYPE_UNSPECIFIED"
 }
 
-// @public (undocumented)
+// @public
 export interface VoiceConfig {
     prebuiltVoiceConfig?: PrebuiltVoiceConfig;
     replicatedVoiceConfig?: ReplicatedVoiceConfig;
+}
+
+// @public
+export interface VoiceConsentSignature {
+    signature?: string;
 }
 
 // @public
